@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "note": "仏のたとえ（iPhone アプリ）が読む、新しい話と動画の一覧。episodes＝アプリに入っていない新しい話（公開日前のものはアプリが出さない）。videos＝話の番号ごとの動画（https://aquabit-lab.com/hotoke/v/ ）。",
   "episodes": [],
   "videos": {
@@ -87,6 +87,10 @@
     "0024": {
       "url": "https://aquabit-lab.com/hotoke/v/0024.mp4?v=52195f37",
       "dur": 60.7
+    },
+    "0025": {
+      "url": "https://aquabit-lab.com/hotoke/v/0025.mp4?v=107a8741",
+      "dur": 63.7
     }
   }
 }
