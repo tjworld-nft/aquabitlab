@@ -1,8 +1,151 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "note": "仏のたとえ（iPhone アプリ）が読む、新しい話と動画の一覧。episodes＝アプリに入っていない新しい話（公開日前のものはアプリが出さない）。videos＝話の番号ごとの動画（https://aquabit-lab.com/hotoke/v/ ）。",
-  "episodes": [],
+  "episodes": [
+    {
+      "id": "0031",
+      "no": 31,
+      "title": "亀とジャッカル",
+      "worry": "omoi",
+      "published": "2026-12-16",
+      "hook": [
+        "甲らに隠れた亀を、",
+        "ジャッカルが待っている。"
+      ],
+      "before": {
+        "q": "気になる言葉や知らせが、目に入った。そのあと、あなたの心は？",
+        "choices": [
+          "ずっと、そのことを考えてしまう",
+          "わりと、すぐに忘れる",
+          "わからない"
+        ]
+      },
+      "story": [
+        {
+          "text": "お釈迦さまは、弟子たちに、むかしの話をしました。川のそばに、一匹の亀がいました。そこへ、えさを探すジャッカルがやって来て、遠くから亀を見つけました。",
+          "src": [
+            "p1",
+            "c1"
+          ]
+        },
+        {
+          "text": "亀は、頭も足も、自分の甲らの中にしまいました。ジャッカルは、亀のそばで待ちました。「頭か足を出したら、そこをつかまえて、食べよう」。",
+          "src": [
+            "p1",
+            "c1"
+          ]
+        },
+        {
+          "text": "けれど、亀は、頭も足も出しませんでした。ジャッカルは、すきを見つけられず、去っていきました。",
+          "src": [
+            "p1",
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "text": "お釈迦さまは続けました。「同じように、魔は、いつもあなたたちのすきをねらって、そばで待っている。目から、耳から、鼻から、舌から、体から、心から、すきを得られないかと」。",
+          "src": [
+            "p2",
+            "c2"
+          ]
+        },
+        {
+          "text": "「だから、目・耳・鼻・舌・体・心を守って暮らしなさい。そうすれば、魔は、すきを得られない。ジャッカルが、亀のすきを得られなかったように」。",
+          "src": [
+            "p2",
+            "c2"
+          ]
+        },
+        {
+          "text": "パーリ語のお経は、守るとは何かを、こう言います。目で形を見ても、その姿や細かいところをつかみとらないこと。漢訳では、魔がねらうのは、目が形に執着するときなど、心が六つの対象に染まりつくことだ、と言います。",
+          "src": [
+            "p3",
+            "c2"
+          ]
+        },
+        {
+          "text": "最後に、うたが添えられています。「亀が、甲らの中にしまうように、心の考えを、しまっておく」。",
+          "src": [
+            "p4",
+            "c3"
+          ]
+        }
+      ],
+      "note": "お経の題は「亀のたとえ」（パーリ語・相応部35.240）・「龜」（漢訳・雑阿含経1167）。ジャッカル（パーリ語 siṅgāla・漢訳 野干）は、犬の仲間の獣です。亀がしまったものを、パーリ語は「首を五つ目とする手足」、漢訳は「六つ」と数えるので、ここでは「頭も足も」と言っています。ジャッカルが去るとき、パーリ語は「がっかりして」、漢訳は「腹をすかせ、怒って」とちがうので、両方にある「すきを得られずに」とだけ言っています。この話は、何も見ない・だれとも関わらない、という話ではありません。パーリ語のお経は「見たあと、つかみとらない」ことを言っています。同じ「目・耳・鼻・舌・体・心」の話は、第5話「六ぴきの動物と柱」にもあります。",
+      "after": "いま、あなたの心のすきを、待っているのは？",
+      "sources": [
+        {
+          "key": "p1",
+          "lang": "パーリ語",
+          "work": "相応部 35.240「亀のたとえ」",
+          "seg": "sn35.240:1.1・1.4–1.8",
+          "text": "Bhūtapubbaṁ, bhikkhave, kummo kacchapo sāyanhasamayaṁ anunadītīre gocarapasuto ahosi. … Disvāna soṇḍipañcamāni aṅgāni sake kapāle samodahitvā appossukko tuṇhībhūto saṅkasāyati. Siṅgālopi kho, bhikkhave, addasa kummaṁ kacchapaṁ dūratova gocarapasutaṁ. Disvāna yena kummo kacchapo tenupasaṅkami; upasaṅkamitvā kummaṁ kacchapaṁ paccupaṭṭhito ahosi: ‘yadāyaṁ kummo kacchapo soṇḍipañcamānaṁ aṅgānaṁ aññataraṁ vā aññataraṁ vā aṅgaṁ abhininnāmessati, tattheva naṁ gahetvā uddālitvā khādissāmī’ti. Yadā kho, bhikkhave, kummo kacchapo soṇḍipañcamānaṁ aṅgānaṁ aññataraṁ vā aññataraṁ vā aṅgaṁ na abhininnāmi, atha siṅgālo kummamhā nibbijja pakkāmi, otāraṁ alabhamāno.",
+          "gloss": "比丘たちよ、むかし、一匹の亀が、夕方、川のほとりで、えさを探していた。……（ジャッカルを見ると）首を五つ目とする手足を、自分の甲らの中にしまい、動かず、声も立てず、じっとしていた。比丘たちよ、ジャッカルもまた、えさを探している亀を、遠くから見た。見て、亀のところへ近づき、亀のそばで待ち構えた。「この亀が、首を五つ目とする手足の、どれか一つでも突き出したら、そこをつかまえ、引き抜いて、食べてやろう」。比丘たちよ、亀が、手足のどれ一つも突き出さなかったので、ジャッカルは、すきを得られず、がっかりして、亀から去っていった。",
+          "url": "https://suttacentral.net/sn35.240/pli/ms"
+        },
+        {
+          "key": "p2",
+          "lang": "パーリ語",
+          "work": "相応部 35.240「亀のたとえ」",
+          "seg": "sn35.240:2.1–2.2・2.4–2.5・2.14–2.15",
+          "text": "Evameva kho, bhikkhave, tumhepi māro pāpimā satataṁ samitaṁ paccupaṭṭhito: ‘appeva nāmāhaṁ imesaṁ cakkhuto vā otāraṁ labheyyaṁ … manato vā otāraṁ labheyyan’ti. Tasmātiha, bhikkhave, indriyesu guttadvārā viharatha. … Yato tumhe, bhikkhave, indriyesu guttadvārā viharissatha, atha tumhehipi māro pāpimā nibbijja pakkamissati, otāraṁ alabhamāno— kummamhāva siṅgāloti.",
+          "gloss": "比丘たちよ、それと同じように、悪しき魔は、いつも、たえず、あなたたちのそばで待ち構えている。「なんとか、この者たちの目から、すきを得られないものか。……心から、すきを得られないものか」と。だから、比丘たちよ、感官の門を守って暮らしなさい。……比丘たちよ、あなたたちが感官の門を守って暮らすとき、悪しき魔は、すきを得られず、がっかりして、あなたたちから去っていく。ジャッカルが、亀から去ったように。",
+          "url": "https://suttacentral.net/sn35.240/pli/ms"
+        },
+        {
+          "key": "p3",
+          "lang": "パーリ語",
+          "work": "相応部 35.240「亀のたとえ」",
+          "seg": "sn35.240:2.6–2.7",
+          "text": "Cakkhunā rūpaṁ disvā mā nimittaggāhino ahuvattha, mā anubyañjanaggāhino. Yatvādhikaraṇamenaṁ cakkhundriyaṁ asaṁvutaṁ viharantaṁ abhijjhādomanassā pāpakā akusalā dhammā anvāssaveyyuṁ, tassa saṁvarāya paṭipajjatha, rakkhatha cakkhundriyaṁ, cakkhundriye saṁvaraṁ āpajjatha.",
+          "gloss": "目で形を見て、その姿をつかみとる者になるな。細かいところをつかみとる者になるな。目の働きを、ひきしめずにいると、むさぼりや、うれいといった、よくない悪いものが流れこんでくる。だから、それをひきしめるように歩みなさい。目の働きを守りなさい。目の働きの、ひきしめを身につけなさい。",
+          "url": "https://suttacentral.net/sn35.240/pli/ms"
+        },
+        {
+          "key": "p4",
+          "lang": "パーリ語",
+          "work": "相応部 35.240「亀のたとえ」",
+          "seg": "sn35.240:3.1–3.2",
+          "text": "Kummova aṅgāni sake kapāle, Samodahaṁ bhikkhu manovitakke;",
+          "gloss": "亀が、手足を、自分の甲らの中にしまうように、比丘は、心の考えを、しまっておく。",
+          "url": "https://suttacentral.net/sn35.240/pli/ms"
+        },
+        {
+          "key": "c1",
+          "lang": "漢訳",
+          "work": "雑阿含経 1167「龜」",
+          "seg": "大正蔵 第2巻 311c10–c14",
+          "text": "過去世時有河中草，有龜於中住止。時，有野干飢行覓食，遙見龜蟲，疾來捉取。龜蟲見來，即便藏六，野干守伺，兾出頭足，欲取食之。久守，龜蟲永不出頭，亦不出足；野干飢乏，瞋恚而去。",
+          "gloss": "むかし、川の中の草むらに、一匹の亀が住んでいた。そのとき、一匹の野干（ジャッカル）が、腹をすかせて、えさを探して歩いていた。遠くから亀を見つけ、急いでやって来て、つかまえようとした。亀は、来るのを見ると、すぐに六つをしまった。野干は、そばで見張って待ち、頭か足が出てきたら、取って食べようとした。長いあいだ待ったが、亀は、ついに頭も出さず、足も出さなかった。野干は、腹をすかせ、怒って去っていった。",
+          "url": "https://suttacentral.net/sa1167"
+        },
+        {
+          "key": "c2",
+          "lang": "漢訳",
+          "work": "雑阿含経 1167「龜」",
+          "seg": "大正蔵 第2巻 311c15–c22",
+          "text": "諸比丘！汝等今日亦復如是。知魔波旬常伺汝便，兾汝眼著於色、耳聞聲、鼻嗅香、舌甞味、身覺觸、意念法，欲令出生染著六境。是故，比丘！汝等今日常當執持眼律儀住，執持眼根律儀住，惡魔波旬不得其便……猶如龜蟲，野干不得其便。",
+          "gloss": "比丘たちよ、あなたたちも、いま、それと同じである。知りなさい。悪しき魔は、いつも、あなたたちのすきをうかがっている。目が形に執着し、耳が声を聞き、鼻が香りをかぎ、舌が味わい、体がふれ、心がものごとを思うときをねらい、六つの対象に染まりつかせようとしている。だから、比丘たちよ、いつも、目のつつしみをたもって暮らし、目の働きのつつしみをたもって暮らしなさい。そうすれば、悪しき魔は、すきを得られない。……亀に、野干がすきを得られなかったように。",
+          "url": "https://suttacentral.net/sa1167"
+        },
+        {
+          "key": "c3",
+          "lang": "漢訳",
+          "work": "雑阿含経 1167「龜」",
+          "seg": "大正蔵 第2巻 311c23–c24",
+          "text": "龜蟲畏野干，藏六於殼內，比丘善攝心，密藏諸覺想。",
+          "gloss": "亀は野干をおそれて、六つを甲らの中にしまう。比丘は、心をよくおさめて、もろもろの考えを、ひそかにしまっておく。",
+          "url": "https://suttacentral.net/sa1167"
+        }
+      ],
+      "video": {
+        "url": "https://aquabit-lab.com/hotoke/v/0031.mp4?v=f2516c73",
+        "dur": 60.1
+      }
+    }
+  ],
   "videos": {
     "0004": {
       "url": "https://aquabit-lab.com/hotoke/v/0004.mp4?v=62b4be89",
@@ -103,6 +246,10 @@
     "0030": {
       "url": "https://aquabit-lab.com/hotoke/v/0030.mp4?v=453b900e",
       "dur": 62.2
+    },
+    "0031": {
+      "url": "https://aquabit-lab.com/hotoke/v/0031.mp4?v=f2516c73",
+      "dur": 60.1
     }
   }
 }
