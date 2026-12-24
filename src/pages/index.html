@@ -1,175 +1,213 @@
 <!--@ {
-"title": "AquaBit LAB｜個人・中小企業のAI導入サポート",
-"og_title": "AIを、現場の道具に。｜AquaBit LAB",
-"description": "AquaBit LAB（アクアビットラボ）は、個人事業主・中小企業のAI導入を、相談から定着までいっしょに進める神奈川・三浦のラボ。自分のダイビングショップ「三浦 海の学校」のSNS・ブログ・アプリを、人が決めてAIが回す仕組みで動かしています。",
+"title": "AquaBit LAB｜個人・小さなお店のAI導入サポート",
+"og_title": "人が決める。AIが回す。｜AquaBit LAB",
+"description": "AquaBit LAB（アクアビットラボ）は、個人・小さなお店のAI導入を、相談から定着までいっしょに進める神奈川・三浦のラボ。自分のダイビングスクール「三浦 海の学校」で先に使い、確かめたことをお届けします。初回相談は無料、オンラインで全国対応。",
 "path": "/",
 "og": "og-home.jpg",
 "nav": "home",
 "body_class": "page-home",
-"head": "<link rel=\"preload\" as=\"image\" href=\"/images/abl/hero-poster.webp\" fetchpriority=\"high\">\n<script src=\"/js/ripple.js?v=20261108\" defer></script>\n",
+"head": "<link rel=\"preload\" as=\"image\" href=\"/images/rig/home-l-art.webp?v={V}\" media=\"(min-width: 1024px)\" fetchpriority=\"high\">\n<link rel=\"preload\" as=\"image\" href=\"/images/rig/home-p-art.webp?v={V}\" media=\"(max-width: 1023.98px)\" fetchpriority=\"high\">\n",
 "jsonld": [
-  {"@type": "Organization", "@id": "https://aquabit-lab.com/#org", "name": "AquaBit LAB", "alternateName": ["アクアビットラボ", "ABL"],
-   "url": "https://aquabit-lab.com/", "logo": "https://aquabit-lab.com/images/aquabit-lab-logo.webp", "email": "info@aquabit-lab.com",
-   "description": "個人・中小企業のAI導入サポート、AI学習サロン、ダイビングスクール「三浦 海の学校」を営む神奈川の個人事業。",
-   "founder": {"@id": "https://aquabit-lab.com/about#founder"},
-   "areaServed": {"@type": "Country", "name": "日本"},
-   "address": {"@type": "PostalAddress", "addressRegion": "神奈川県", "addressCountry": "JP"},
-   "sameAs": ["https://www.tj-web3.com/", "https://miura-diving.com/", "https://tj-music.com/"],
-   "subOrganization": {"@type": "SportsActivityLocation", "name": "三浦 海の学校", "url": "https://miura-diving.com/"}},
-  {"@type": "WebSite", "@id": "https://aquabit-lab.com/#site", "name": "AquaBit LAB", "url": "https://aquabit-lab.com/", "inLanguage": "ja", "publisher": {"@id": "https://aquabit-lab.com/#org"}},
-  {"@type": "Person", "@id": "https://aquabit-lab.com/about#founder", "name": "吉田 哲司", "alternateName": "TJ", "jobTitle": "AquaBit LAB 代表／PADIコースディレクター", "url": "https://aquabit-lab.com/about", "sameAs": ["https://www.tj-web3.com/"]}
+{
+"@type": "Organization",
+"@id": "https://aquabit-lab.com/#org",
+"name": "AquaBit LAB",
+"alternateName": [
+"アクアビットラボ",
+"ABL"
+],
+"url": "https://aquabit-lab.com/",
+"logo": "https://aquabit-lab.com/images/aquabit-lab-logo.webp",
+"email": "info@aquabit-lab.com",
+"description": "個人・中小企業のAI導入サポート、AI学習サロン、ダイビングスクール「三浦 海の学校」を営む神奈川の個人事業。",
+"founder": {
+"@id": "https://aquabit-lab.com/about#founder"
+},
+"areaServed": {
+"@type": "Country",
+"name": "日本"
+},
+"address": {
+"@type": "PostalAddress",
+"addressRegion": "神奈川県",
+"addressCountry": "JP"
+},
+"sameAs": [
+"https://www.tj-web3.com/",
+"https://miura-diving.com/",
+"https://tj-music.com/"
+],
+"subOrganization": {
+"@type": "SportsActivityLocation",
+"name": "三浦 海の学校",
+"url": "https://miura-diving.com/"
+}
+},
+{
+"@type": "WebSite",
+"@id": "https://aquabit-lab.com/#site",
+"name": "AquaBit LAB",
+"url": "https://aquabit-lab.com/",
+"inLanguage": "ja",
+"publisher": {
+"@id": "https://aquabit-lab.com/#org"
+}
+},
+{
+"@type": "Person",
+"@id": "https://aquabit-lab.com/about#founder",
+"name": "吉田 哲司",
+"alternateName": "TJ",
+"jobTitle": "AquaBit LAB 代表／PADIコースディレクター",
+"url": "https://aquabit-lab.com/about",
+"sameAs": [
+"https://www.tj-web3.com/"
 ]
+}
+],
+"scripts": "<script src=\"/js/home.js?v={V}\" defer></script>\n",
+"font": "つのうちをAIにぜんぶ人の手でまずどれか一つ押してみてくださいあなたは確認と、。「」0123456789"
 } @-->
-<section class="hero" data-ripple-host aria-labelledby="hero-title">
-  <img class="hero__poster" src="/images/abl/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high">
-  <canvas class="hero__canvas" data-ripple aria-hidden="true"></canvas>
-  <div class="hero__inner wrap">
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow hero__kicker">AquaBit LAB — 海とAI、二つの未来へ。</p>
-        <h1 class="display" id="hero-title">AIを、<br><em>現場の道具</em>に。</h1>
-        <p class="lead"><span class="nw">自分の店をAIで回してきた、</span><span class="nw">神奈川・三浦のラボ。</span><br><span class="nw">個人・中小企業のAI導入を、</span><span class="nw">相談から定着まで。</span></p>
-        <div class="btn-row">
-          <a class="btn btn--aqua btn--lg" href="/contact?topic=ai">AI導入の相談をする {{arr}}</a>
-          <a class="btn btn--ghost btn--lg" href="/ai-service#diagnosis">3分診断</a>
-        </div>
-        <p class="hero__note"><span>初回相談・お見積もり無料</span><span>オンラインで全国対応</span><span>パソコンが苦手でも大丈夫</span></p>
+<section class="hero" data-rig-scope aria-labelledby="hero-title">
+  <div class="hero__stage">
+    <div class="hero__copy">
+      <p class="hero__kicker">個人・小さなお店の、AI導入サポート</p>
+      <h1 class="display" id="hero-title"><span><i class="c1">人が決める。</i></span><span><i class="c2">AIが回す。</i></span></h1>
+      <p class="hero__sub"><span class="nw">自分の店で先に使って、</span><span class="nw">確かめたことを、あなたの店へ。</span></p>
+      <div class="btn-row">
+        <a class="btn btn--lg" href="/contact?topic=ai">無料で相談する {{arr}}</a>
+        <a class="btn btn--ghost btn--lg" href="#sorter">仕事を分けてみる</a>
       </div>
     </div>
+  <div class="rig rig--home" data-rig="home-l home-p" data-home-rig data-with="[data-belt]">
+    {{rig-home}}
+    <button class="rig__gate rig__gate--l" type="button" data-gate="0" aria-pressed="false" aria-label="水門をあける・しめる"></button>
+    <button class="rig__gate rig__gate--p" type="button" data-gate="0" aria-pressed="false" aria-label="水門をあける・しめる"></button>
+    <button class="tagp tagp--human tagp--gate" type="button" data-gate="0" aria-pressed="false"><span class="tagp__b">人が決める</span><span class="tagp__s" data-on="押すと、止まる" data-off="押すと、流れる">押すと、流れる</span></button>
+    <p class="tagp tagp--ai tagp--wheel"><span class="tagp__b">AIが回す</span><span class="tagp__s"><span data-rpm>0</span>回転／分</span></p>
+    <p class="rig__name rig__name--in">毎日の仕事</p><p class="rig__name rig__name--out">できあがり</p>
   </div>
+  </div>
+  <p class="hero__calc">この水は、動画ではありません。いま、あなたの画面の中で <b data-drops>約3,000</b> 粒を計算して流しています。</p>
 </section>
-
-<section class="paper" aria-labelledby="latest-title">
+<div class="has-pipe">
+<div class="mainpipe" aria-hidden="true"></div>
+<section class="belt" data-belt data-rig-scope aria-labelledby="belt-title">
+  <div class="wrap belt__head">
+    <h2 class="h2" id="belt-title"><span class="nw">水車が回ると、</span><span class="nw">作ったものが流れてくる。</span></h2>
+    <p class="lead belt__lead">お店のしくみ、サイト、まんが、動画、アプリ。まず自分の仕事のために、AIといっしょに作った物です。</p>
+    <p class="belt__more"><a class="textlink" href="/works">実績をぜんぶ見る {{arr}}</a></p>
+  </div>
+  <div class="belt__run" tabindex="0" role="region" aria-label="最近つくったもの（横に送れます）">
+    <div class="belt__list">
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://miura-diving.com/kaisuken/" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/site-kaisuken.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>しくみ · 12月22日</small><span class="nw">残りがスマホで見える</span><span class="nw">「海の回数券」</span></span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://miura-diving.com/sea-conditions/" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/site-conditions.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>サイト</small>三浦の海は、何度？</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 12" href="https://miura-diving.com/manga/" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/manga-women-diving.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>まんが · 全24話</small>お客さまの不安に、1話ずつ。</span></a>
+      <a class="bitem" style="--bw:300px;--ar:16 / 11" href="https://apps.apple.com/jp/app/id6835076333" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/work-kakurenbo-dive-560.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>アプリ · 11月16日</small>かくれんぼダイブ</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://www.instagram.com/tj_official_umigaku/reel/DhRE5ZLsgBA/" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/umikara.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月23日</small>海から10kmずつ、色をぬったら。</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://youtube.com/shorts/zwWQVGloWq0" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/lemorne.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月21日</small>空から見ると、海の中に“滝”。</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://www.instagram.com/tj_official_umigaku/reel/DgzkpwksO8z/" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/fujimachi.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月11日</small>富士山が見える町を、光らせたら。</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://youtube.com/shorts/D0OkZjjQCRQ" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/gohan.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月18日</small>炊きたての、最初の1杯。</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://youtube.com/shorts/Fq51zUeILho" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/rajaampat.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月17日</small>1回の潜水で、魚が374種。</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://www.instagram.com/reel/Dg_DTkasbGn/" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/mukashi.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月16日</small>約80年前の神奈川。いまの、どこ？</span></a>
+      <a class="bitem" style="--bw:300px;--ar:16 / 11" href="/umi-himekuri/"><span class="bitem__ph"><img src="/images/abl/work-umi-himekuri-560.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>アプリ · 11月14日</small>海の日めくり</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://youtube.com/shorts/Tr7XrFlIH70" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/nitari.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月19日</small>しっぽが、体の約半分のサメ。</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://www.instagram.com/tj_official_umigaku/reel/DgtBx91s1uD/" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/jomon.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 12月9日</small>6,000年前、海は埼玉まで。</span></a>
+      <a class="bitem" style="--bw:300px;--ar:16 / 11" href="/gyoji-album/"><span class="bitem__ph"><img src="/images/abl/work-gyoji-album-560.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>アプリ · 11月12日</small>うちの行事アルバム</span></a>
+      <a class="bitem" style="--bw:190px;--ar:9 / 14" href="https://youtube.com/shorts/1bN8oXULVJM" target="_blank" rel="noopener"><span class="bitem__ph"><img src="/images/abl/v/senko.webp" alt="" width="432" height="672" loading="lazy" decoding="async"></span><span class="bitem__t"><small>動画 · 11月27日</small>お線香、立てるのは何本？</span></a>
+    </div>
+  </div>
+  <div class="belt__band" aria-hidden="true"></div>
+</section>
+<section class="paper" id="sorter" aria-labelledby="sorter-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label label--live">LATEST — 2026-11-08 更新</p>
-      <h2 class="h2" id="latest-title"><span class="nw">この数日で、</span><span class="nw">作って、出した。</span></h2>
-      <p class="lead">三浦 海の学校と「鬼と仏」のSNSに、2026年11月に出した縦の短い動画。AIといっしょに作って、予約して出しました。</p>
+      <p class="label">やってみる</p>
+      <h2 class="h2" id="sorter-title"><span class="nw">あなたの仕事を、</span><span class="nw">人とAIに分けてみる。</span></h2>
+      <p class="lead">スイッチを右へ動かすと、その仕事をAIが手伝います。赤い所は、人に残ります。</p>
     </div>
-    <div class="shorts reveal">
-      <a class="short" href="https://www.instagram.com/tj_official_umigaku/reel/DfdUMz6hLpL/" target="_blank" rel="noopener"><span class="short__img"><img src="/images/abl/lab/shorts/plateau.webp" alt="縦動画「横須賀の建物14万棟を、国が3Dにしていた」の表紙" width="360" height="640" loading="lazy"><i>3D・33秒</i></span><span class="short__meta">11/08 · FB IG X</span><b>横須賀を、3Dで飛ぶ</b></a>
-      <a class="short" href="https://www.facebook.com/miuraumigaku/reels/" target="_blank" rel="noopener"><span class="short__img"><img src="/images/abl/lab/shorts/ikisaki-01.webp" alt="シリーズ「海の行き先」1本目・与那国島の表紙" width="360" height="640" loading="lazy"><i>海の行き先</i></span><span class="short__meta">11/07 · FB IG X YT</span><b>海の行き先 01 与那国島</b></a>
-      <a class="short" href="https://www.facebook.com/onitohotoke/reels/" target="_blank" rel="noopener"><span class="short__img"><img src="/images/abl/lab/shorts/oni-05.webp" alt="新しいメディア「鬼と仏」5本目の表紙" width="360" height="640" loading="lazy"><i>鬼と仏</i></span><span class="short__meta">11/07 · FB YT</span><b>鬼と仏 05 大仏の頭のつぶつぶ</b></a>
-      <a class="short" href="https://www.instagram.com/tj_official_umigaku/reels/" target="_blank" rel="noopener"><span class="short__img"><img src="/images/abl/lab/shorts/bayflow.webp" alt="縦動画「東京湾の水、何日で入れ替わる？」の表紙" width="360" height="640" loading="lazy"><i>3D・31秒</i></span><span class="short__meta">11/07 · FB IG X</span><b>東京湾の水、何日で入れ替わる？</b></a>
-      <a class="short" href="https://www.instagram.com/tj_official_umigaku/reel/DfYp6JfBqHZ/" target="_blank" rel="noopener"><span class="short__img"><img src="/images/abl/lab/shorts/yokoshonan.webp" alt="縦動画「横浜の海と、湘南の海。」の表紙" width="360" height="640" loading="lazy"><i>3D・34秒</i></span><span class="short__meta">11/06 · FB IG X YT</span><b>横浜の海と、湘南の海。</b></a>
-    </div>
-    <p class="mt-m"><a class="textlink" href="/lab">ショート動画の工場と、予約投稿の仕組みを見る {{arr}}</a></p>
-  </div>
-</section>
-
-<section class="stage" aria-labelledby="xray-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label">2026-10-25 · Facebook 27万回</p>
-      <h2 class="h2" id="xray-title">1本の動画の、中身。</h2>
-      <p class="lead">再生すると、いまの秒を作っているものが右で光ります。何が実データで、何がAIで、何を人が決めたのか。</p>
-    </div>
-    <figure class="xray" data-xray>
-      <div>
-        <div class="xray__phone">
-          <img src="/images/abl/lab/xray-tokyo-bay.webp" alt="縦動画「東京湾の水を、ぜんぶ抜いたら？」の一場面。東京湾の出口に深さ約800mの谷" width="540" height="960" loading="lazy">
-          <video muted playsinline loop preload="none" data-src="/video/lab/tokyo-bay-540.mp4?v=1" aria-label="縦動画「東京湾の水を、ぜんぶ抜いたら？」（音なし）"></video>
-          <span class="xray__t" data-xray-t>0:00</span>
-          <span class="xray__now" data-xray-now aria-hidden="true"></span>
-        </div>
-        <figcaption class="xray__cap">「東京湾の水を、ぜんぶ抜いたら？」30秒・音なしで再生<br>※回数は各SNSの表示（2026年11月時点の記録）</figcaption>
-      </div>
-      <div>
-        <ol class="xray__layers">
-          <li data-from="0" data-to="21.8"><span>0:00–</span><span><b>海底の形は、実データ</b><small>GMRT（世界の海底地形）から水を抜いた形を作る</small></span><em>DATA</em></li>
-          <li data-from="0" data-to="21.8"><span>0:00–</span><span><b>陸の写真は、国土地理院</b><small>航空写真を同じ範囲に並べ直して貼る</small></span><em>DATA</em></li>
-          <li data-from="21.8" data-to="25"><span>0:22–</span><span><b>城ヶ島の、実写</b><small>三浦の海で撮った生き物の写真</small></span><em>REAL</em></li>
-          <li data-from="0" data-to="30"><span>全編</span><span><b>3Dは、Blender</b><small>AIが書いたスクリプトで、カメラ・水位・光を動かす</small></span><em>AI</em></li>
-          <li data-from="1" data-to="28.5"><span>全編</span><span><b>声と音楽は、AI</b><small>AI音声（ElevenLabs）とAI作曲。効果音も</small></span><em>AI</em></li>
-          <li data-from="99" data-to="100" data-who="human"><span>企画</span><span><b>題材と数字は、人が決める</b><small>「抜いたらどう見えるか」と、使ってよい数字の出どころ</small></span><em>HUMAN</em></li>
-        </ol>
-        <div class="xray__bar" data-xray-bar aria-hidden="true"><i></i></div>
-        <p class="mt-m"><a class="textlink" href="/lab#xray">作り方をぜんぶ見る {{arr}}</a></p>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<section class="paper" aria-labelledby="duo-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label">RULE</p>
-      <h2 class="h2" id="duo-title"><span class="nw">人が決める。</span><span class="nw">AIが回す。</span></h2>
-      <p class="lead">任せきりにしないために、線を先に引いておく。ラボでも、お客さまの仕事でも、同じ線の引き方をします。</p>
-    </div>
-    <div class="duo reveal">
-      <div class="duo__col duo__col--human">
-        <p class="duo__h">HUMAN — 人が決める</p>
-        <ul>
-          <li>何を作るか・何を言わないか</li>
-          <li>使ってよい事実と、その出どころ</li>
-          <li>お客さまの写真の掲載・LINEの一斉配信</li>
-          <li>止める・変える・やめる</li>
-        </ul>
-      </div>
-      <div class="duo__col duo__col--ai">
-        <p class="duo__h">AI — AIが回す</p>
-        <ul>
-          <li>下書き・3D・字幕・声と音楽</li>
-          <li>別のAIが講評して、直す</li>
-          <li>各SNSに予約して、出たかを確かめる</li>
-          <li>数字を台帳に書いて、理由を1行で</li>
-        </ul>
-      </div>
-    </div>
-    <div class="ledger mt-l">
-      <a class="ledger__row" href="https://miura-diving.com/blog/" target="_blank" rel="noopener"><span class="ledger__k">BLOG<b>ブログ</b></span><span class="ledger__main"><h3>潜った日のメモから、記事と挿絵まで。</h3><p>人が写真と一言を渡すと、AIが下書き・挿絵・公開の準備をする。三浦 海の学校のブログ。</p></span><span class="ledger__go">見る {{ext}}</span></a>
-      <a class="ledger__row" href="https://miura-diving.com/manga/" target="_blank" rel="noopener"><span class="ledger__k">MANGA<b>まんが 24話</b></span><span class="ledger__main"><h3>お客さまの不安に、1話ずつ先回り。</h3><p>テーマと事実は人が決め、構成・作画・動画化はAI。全ページを人が確かめて公開。</p></span><span class="ledger__go">読む {{ext}}</span></a>
-      <a class="ledger__row" href="/works"><span class="ledger__k">APPS<b>iPhoneアプリ 8本</b></span><span class="ledger__main"><h3>Blue Logbook・いまメシ・海学・龍脈マップ・仏のたとえ・うちの行事アルバム・海の日めくり・かくれんぼダイブ。</h3><p>どれも App Store で無料公開中。設計・実装・審査への対応まで、AIといっしょに。</p></span><span class="ledger__go">実績へ {{arr}}</span></a>
+    <div class="sorter" data-sorter>
+      <noscript><p>この欄は JavaScript を使います。<a href="/ai-service">AI導入サポート</a>のページもご覧ください。</p></noscript>
     </div>
   </div>
 </section>
-
-<section class="paper paper--2" aria-labelledby="svc-title">
+<section class="paper paper--2" aria-labelledby="ways-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="label">AI導入サポート</p>
-      <h2 class="h2" id="svc-title"><span class="nw">相談だけでも。</span><span class="nw">作るところまでも。</span></h2>
+      <h2 class="h2" id="ways-title"><span class="nw">相談だけでも。</span><span class="nw">作るところまでも。</span></h2>
     </div>
-    <div class="ledger">
-      <a class="ledger__row" href="/ai-service#tracks"><span class="ledger__k">01<b>相談する</b></span><span class="ledger__main"><h3>何から始めるかを、いっしょに決める。</h3><p>いまの仕事の流れを聞いて、AIに任せられる所と任せない所を分ける。初回無料。</p></span><span class="ledger__go">{{arr}}</span></a>
-      <a class="ledger__row" href="/ai-service#tracks"><span class="ledger__k">02<b>いっしょに作る</b></span><span class="ledger__main"><h3>返信の下書き・発信の仕組み・アプリまで。</h3><p>ラボで動いている仕組みを、あなたの仕事の形に合わせて作ります。</p></span><span class="ledger__go">{{arr}}</span></a>
-      <a class="ledger__row" href="/ai-service#tracks"><span class="ledger__k">03<b>自分たちで回す</b></span><span class="ledger__main"><h3>使い方を覚えて、社内で回せるまで。</h3><p>1,500名以上のダイバーを育ててきた教え方で、手順と練習を用意します。</p></span><span class="ledger__go">{{arr}}</span></a>
-    </div>
-    <div class="btn-row mt-m">
-      <a class="btn btn--lg" href="/ai-service">AI導入サポートを見る {{arr}}</a>
-      <a class="btn btn--ghost btn--lg" href="/ai-service#diagnosis">3分診断</a>
+    <div class="trio">
+      <a class="plate" href="/ai-service#track-consult">{{toy:talk}}<h3 class="fd">相談する</h3><p>AIに任せる所と、任せない所を分ける。</p><p class="price-s"><b class="price">初回 無料</b></p><span class="textlink">くわしく {{arr}}</span></a>
+      <a class="plate" href="/ai-service#track-build">{{toy:build}}<h3 class="fd">いっしょに作る</h3><p>返信の下書き、発信のしくみ、サイト、アプリ。</p><p class="price-s"><b class="price">お見積もり 無料</b></p><span class="textlink">くわしく {{arr}}</span></a>
+      <a class="plate" href="/ai-service#track-teach">{{toy:run}}<h3 class="fd">自分たちで回す</h3><p>研修と、学習サロン。続けられる手順を残す。</p><p class="price-s"><b class="price">月 9,800円</b><small>AI学習サロン（税込）</small></p><span class="textlink">くわしく {{arr}}</span></a>
     </div>
   </div>
 </section>
-
-<section class="bleed" aria-labelledby="biz-title">
-  <img src="/images/abl/photo-fun.webp" alt="三浦の海で潜るダイバー" width="1400" height="1050" loading="lazy">
-  <p class="bleed__cap">三浦 海の学校 — 城ヶ島・宮川湾</p>
-  <div class="bleed__body wrap">
-    <p class="label">SEA × AI</p>
-    <h2 class="h2" id="biz-title" style="margin-top:14px">海も、AIも。</h2>
-    <p class="lead" style="margin-top:16px;color:#c3d4dd">代表 吉田哲司は、1997年からのプロダイバーで、PADIコースディレクター。自分のダイビングスクールを、AIの実験室にしています。</p>
-    <div class="btn-row mt-m">
-      <a class="btn btn--aqua btn--lg" href="/marine">マリン事業 {{arr}}</a>
-      <a class="btn btn--ghost btn--lg" href="/about">ABLとは・代表</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight" aria-labelledby="cta-title">
+<section class="paper paper--sun" aria-labelledby="own-title">
   <div class="wrap">
-    <div class="cta on-dark">
+    <div class="split">
       <div>
-        <p class="label">CONTACT</p>
-        <h2 class="h2" id="cta-title"><span class="nw">まずは、困っていることを</span><span class="nw">1つだけ。</span></h2>
-        <p>「何から聞けばいいかわからない」段階でも大丈夫です。通常2〜3営業日以内にお返事します。</p>
+        <p class="label">自分の店で、先に</p>
+        <h2 class="h2 mt-s" id="own-title"><span class="nw">すすめる前に、</span><span class="nw">自分の店で使っています。</span></h2>
+        <p class="lead mt-s">AquaBit LAB は、ダイビングスクール「三浦 海の学校」も営んでいます。サイトも、回数券も、公式LINEの下書きも、AIといっしょに作りました。</p>
+        <div class="btn-row"><a class="btn btn--ghost" href="/lab">ラボの中を見る {{arr}}</a></div>
       </div>
-      <div class="cta__actions">
-        <a class="btn btn--aqua btn--lg" href="/contact?topic=ai">フォームで相談する {{arr}}</a>
-        <a class="btn btn--line btn--lg" href="{{line}}" target="_blank" rel="noopener">{{icon:line}} LINEで気軽に聞く</a>
-        <p class="cta__mail">メール：<a href="mailto:{{mail}}">{{mail}}</a></p>
+      <div class="phones">
+        <a href="https://miura-diving.com/" target="_blank" rel="noopener"><img src="/images/abl/v/site-home.webp" alt="三浦 海の学校のトップページ（スマホ）" width="432" height="672" loading="lazy"><span>サイト</span></a>
+        <a href="https://miura-diving.com/kaisuken/" target="_blank" rel="noopener"><img src="/images/abl/v/site-kaisuken.webp" alt="海の回数券のページ（スマホ）" width="432" height="672" loading="lazy"><span>回数券</span></a>
+        <a href="https://miura-diving.com/manga/" target="_blank" rel="noopener"><img src="/images/abl/v/site-manga.webp" alt="解説まんがのページ（スマホ）" width="432" height="672" loading="lazy"><span>まんが 24話</span></a>
       </div>
     </div>
   </div>
+</section>
+<section class="paper paper--2" aria-labelledby="apps-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">App Store で公開中</p>
+      <h2 class="h2" id="apps-title">iPhoneアプリも、8本。</h2>
+    </div>
+    <div class="shelves">
+      <div class="shelf-row">
+        <div class="shelf-row__items">
+        <a class="app" href="https://apps.apple.com/jp/app/id6835076333" target="_blank" rel="noopener"><span>かくれんぼ<wbr>ダイブ</span><img src="/images/abl/icon-kakurenbo.webp" alt="" width="176" height="176" loading="lazy"></a>
+        <a class="app" href="/umi-himekuri/"><span>海の<wbr>日めくり</span><img src="/images/abl/icon-umi-himekuri.webp" alt="" width="176" height="176" loading="lazy"></a>
+        <a class="app" href="/gyoji-album/"><span>うちの行事<wbr>アルバム</span><img src="/images/abl/icon-gyoji-album.webp" alt="" width="176" height="176" loading="lazy"></a>
+        <a class="app" href="/hotoke/"><span>仏のたとえ</span><img src="/images/abl/icon-hotoke.webp" alt="" width="176" height="176" loading="lazy"></a>
+        </div>
+        <div class="shelf" aria-hidden="true"></div>
+      </div>
+      <div class="shelf-row">
+        <div class="shelf-row__items">
+        <a class="app" href="/ryumyaku/"><span>龍脈マップ</span><img src="/images/abl/icon-ryumyaku.webp" alt="" width="176" height="176" loading="lazy"></a>
+        <a class="app" href="https://miura-diving.com/umigaku-app/" target="_blank" rel="noopener"><span>海学</span><img src="/images/abl/icon-umigaku.webp" alt="" width="176" height="176" loading="lazy"></a>
+        <a class="app" href="https://miura-diving.com/bluelogbook/" target="_blank" rel="noopener"><span>Blue Logbook</span><img src="/images/abl/icon-bluelogbook.webp" alt="" width="176" height="176" loading="lazy"></a>
+        <a class="app" href="/works#apps"><span>いまメシ</span><img src="/images/abl/icon-imameshi.webp" alt="" width="176" height="176" loading="lazy"></a>
+        </div>
+        <div class="shelf" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="paper" aria-labelledby="tj-title">
+  <div class="wrap">
+    <div class="split">
+      <figure class="photo"><img src="/images/abl/photo-founder.webp" alt="代表の吉田 哲司" width="1200" height="900" loading="lazy"></figure>
+      <div>
+        <p class="label">代表</p>
+        <h2 class="h2 mt-s" id="tj-title"><span class="nw">海で教えてきた人が、</span><span class="nw">AIを教えています。</span></h2>
+        <p class="lead mt-s">吉田 哲司。1997年からのプロダイバーで、PADIコースディレクター。「わからないまま、先へは進まない」教え方を、AIでもそのまま使っています。</p>
+        <div class="btn-row"><a class="btn btn--ghost" href="/about">代表とラボのこと {{arr}}</a><a class="textlink" href="/marine">マリン事業 {{arr}}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap"><div class="plate">
+    <h2 class="h2" id="cta-title"><span class="nw">困っていることを、</span><span class="nw">1つだけ教えてください。</span></h2>
+    <p class="lead">まとまっていなくて大丈夫です。通常2〜3営業日以内にお返事します。</p>
+    <div class="cta__actions"><a class="btn btn--lg" href="/contact?topic=ai">フォームで相談する {{arr}}</a><a class="btn btn--line btn--lg" href="{{line}}" target="_blank" rel="noopener">{{icon:line}} LINEで聞く</a></div>
+    <p class="cta__mail">メール：<a href="mailto:{{mail}}">{{mail}}</a></p>
+  </div></div>
 </section>

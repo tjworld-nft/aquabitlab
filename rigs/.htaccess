@@ -1,0 +1,5 @@
+# 装置の形（JSON）。番号つきのURLで読むので、長くしまってよい
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/json "access plus 30 days"
+</IfModule>

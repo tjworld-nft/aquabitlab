@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><title>rig</title>
+<style>body{margin:0;background:#f4fafb}#s{position:relative;width:var(--w);height:var(--h);background-color:#f4fafb;background-image:radial-gradient(circle at 50% 50%,#c4d8df 0 3px,transparent 3.6px);background-size:36px 36px}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<div id=s><canvas id=d></canvas><canvas id=c></canvas></div>
+<script type=module>
+const q=new URLSearchParams(location.search), name=q.get('rig')||'home-l', dpr=+(q.get('dpr')||1);
+const cfg=await (await fetch(`/rigs/${name}.json`,{cache:'no-store'})).json();
+const s=document.getElementById('s'); s.style.setProperty('--w',cfg.w+'px'); s.style.setProperty('--h',cfg.h+'px');
+const d=document.getElementById('d'); d.width=cfg.w*dpr; d.height=cfg.h*dpr; const g=d.getContext('2d'); g.scale(dpr,dpr); g.lineCap=g.lineJoin='round';
+const art=q.has('art');
+if(!art) for(const w of cfg.walls){g.lineWidth=w.r*2;g.strokeStyle='#f2b705';g.beginPath();for(let i=0;i<w.p.length;i+=2)g[i?'lineTo':'moveTo'](w.p[i],w.p[i+1]);g.stroke()}
+const tex={}; const bmp=async(f)=>createImageBitmap(await(await fetch(f,{cache:'no-store'})).blob());
+if(art){const im=new Image();im.src=`/images/rig/${name}-art.webp`;await im.decode();g.drawImage(im,0,0,cfg.w,cfg.h);const L={art:`${name}-art`}; if(cfg.wheels.length)L.wheel=`${name}-wheel`; if(cfg.gates.length)L.gate=`${name}-gate`; for(const b of cfg.floats||[])L[b.key]=b.key; for(const k in L)tex[k]=await bmp(`/images/rig/${L[k]}.webp`);
+ const big=cfg.w>800,kk=big?1:.72; const pi=(n,x,y,w)=>{const i=new Image();i.src=`/images/rig/${n}.webp`;i.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;z-index:3`;s.append(i)};
+ for(const f of cfg.parts.funnel||[]) pi(`${name}-funnel`,f[0]-f[2]-26*kk,f[1]-16*kk,(f[2]+26*kk)*2); for(const t of cfg.parts.tap||[]) pi(big?'home-l-tap':'home-p-tap',t[0]-48*kk,t[1]-60*kk,96*kk);}
+else { const cc=new OffscreenCanvas(120,120),cx=cc.getContext('2d');cx.fillStyle='#ff8a5b';cx.arc(60,60,46,0,7);cx.fill();cx.fillStyle='#fff';cx.fillRect(56,20,8,40); for(const b of cfg.floats||[]) tex[b.key]=await createImageBitmap(cc); const W=cfg.wheels[0]; if(W){const c=new OffscreenCanvas(600,600),x=c.getContext('2d');x.translate(300,300);const k=300/(W.r*1.16);x.scale(k,k);x.fillStyle='#ffcf33';x.beginPath();x.arc(0,0,W.r0,0,7);x.fill();x.strokeStyle='#e8a800';x.lineWidth=6.8;x.lineCap='round';const st=Math.PI*2/W.n;for(let i=0;i<W.n;i++){const t=i*st,rm=W.r0+(W.r-W.r0)*.56,e=W.dir*W.lean;x.beginPath();x.moveTo(Math.cos(t)*W.r0,Math.sin(t)*W.r0);x.lineTo(Math.cos(t)*rm,Math.sin(t)*rm);x.lineTo(Math.cos(t+e)*W.r,Math.sin(t+e)*W.r);x.stroke()}x.fillStyle='#fff';x.beginPath();x.arc(0,0,20,0,7);x.fill();tex.wheel=c.transferToImageBitmap();}
+ const c2=new OffscreenCanvas(140,420),y=c2.getContext('2d');y.fillStyle='#ff5b45';y.fillRect(55,140,30,280);y.fillRect(20,0,100,60);y.fillRect(62,40,16,110);tex.gate=c2.transferToImageBitmap(); }
+const wk=new Worker('/js/rig-worker.js?'+Date.now()); const oc=document.getElementById('c').transferControlToOffscreen();
+wk.onmessage=e=>{const m=e.data; if(m.type!=='state')console.log(JSON.stringify(m)); if(m.type==='ready'){window.ready=1} if(m.type==='stepped'){window.stepped=(window.stepped||0)+1} if(m.type==='state'){window.st=m}};
+wk.postMessage({type:'init',canvas:oc,cfg:{...cfg,keep:1},w:cfg.w*dpr,h:cfg.h*dpr,tex},[oc,...Object.values(tex)]);
+window.wk=wk;
+</script>

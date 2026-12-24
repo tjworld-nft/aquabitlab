@@ -19,12 +19,12 @@
   const menuBtn = $('[data-menu]');
   const mnav = $('[data-mnav]');
   if (menuBtn && mnav) {
-    const open = () => {
+    const open = (byKey) => {
       mnav.hidden = false;
       requestAnimationFrame(() => document.body.classList.add('menu-open'));
       menuBtn.setAttribute('aria-expanded', 'true');
       menuBtn.setAttribute('aria-label', 'メニューを閉じる');
-      const first = mnav.querySelector('a');
+      const first = byKey ? mnav.querySelector('a') : mnav; mnav.tabIndex = -1;   // 指で開いた時は、枠を出さない
       if (first) first.focus({ preventScroll: true });
     };
     const close = (focusBtn = true) => {
@@ -34,7 +34,7 @@
       setTimeout(() => { if (!document.body.classList.contains('menu-open')) mnav.hidden = true; }, 320);
       if (focusBtn) menuBtn.focus({ preventScroll: true });
     };
-    menuBtn.addEventListener('click', () => (document.body.classList.contains('menu-open') ? close() : open()));
+    menuBtn.addEventListener('click', (e) => (document.body.classList.contains('menu-open') ? close() : open(e.detail === 0)));
     mnav.addEventListener('click', (e) => { if (e.target.closest('a')) close(false); });
     addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && document.body.classList.contains('menu-open')) close();
@@ -86,7 +86,7 @@
   // ---------------------------------------------------------- アプリの画面の帯：横に送れる幅のときだけ、キーボードで入れるようにする
   const shots = $$('.shots[tabindex]');
   if (shots.length) {
-    const wide = matchMedia('(min-width: 1000px)');   // css/abl.css の .shots と同じ幅。PC は5枚が並ぶので送らない
+    const wide = matchMedia('(min-width: 1000px)');   // css/site.css の .shots と同じ幅。PC は5枚が並ぶので送らない
     const setTab = () => shots.forEach((b) => {
       if (!b.dataset.label) b.dataset.label = b.getAttribute('aria-label') || '';
       if (wide.matches) { b.removeAttribute('tabindex'); b.setAttribute('aria-label', b.dataset.label.replace(/（.*?）$/, '')); }
@@ -118,7 +118,9 @@
     }));
     const fromHash = () => {
       const h = location.hash.slice(1);
-      if (h && chips.some((c) => c.dataset.filter === h)) apply(h);
+      if (!h || !chips.some((c) => c.dataset.filter === h)) return;
+      apply(h);
+      const list = $('#list'); if (list && !document.getElementById(h)) requestAnimationFrame(() => list.scrollIntoView());
     };
     fromHash();
     addEventListener('hashchange', fromHash);
@@ -152,7 +154,7 @@
       inquiry: { name: '問い合わせ・予約の対応に追われる', track: 'build',
         title: () => 'よくある質問を「AIの案内役」に',
         body: (i) => `「${i.ask}」のような、毎回同じ答えになる質問を整理して、返信の下書き・サイトのFAQ・AIに正しく紹介されるための案内（llms.txt）を整えます。`,
-        link: ['https://miura-diving.com/llms.txt', 'AI向けの案内の例'] },
+        link: ['https://miura-diving.com/#:~:text=AI%E3%81%AB%E7%9B%B8%E8%AB%87%E3%81%99%E3%82%8B', '「AIに相談する」ボタンの例'] },
       docs: { name: '書類・事務作業が多い', track: 'consult',
         title: () => '書類づくりを「ひな形＋AIの下書き」に',
         body: () => '見積書・報告書・議事録など、毎回ゼロから作っている書類をひな形にして、AIが下書きする流れにします。まずは一番時間を取られている1種類から。',
@@ -180,9 +182,9 @@
       paid: { name: '有料版を使っている', title: '「上手い人のやり方」を、社内の標準に', body: '人によって使い方がばらばらになりがちです。うまくいった頼み方を集めて、誰でも同じ結果が出せる形に揃えます。' },
     };
     const TRACK = {
-      consult: ['01 相談する', 'まずはスポット相談で、あなたの仕事に合う「導入プラン」を作るところからがおすすめです。'],
-      build: ['02 いっしょに作る', '仕組みを作って、毎日回るところまでいっしょに作る進め方がおすすめです。'],
-      teach: ['03 自分たちで回す', '研修や勉強会で、社内に「使える人」を増やす進め方がおすすめです。'],
+      consult: ['相談する', 'まずはスポット相談で、あなたの仕事に合う「導入プラン」を作るところからがおすすめです。'],
+      build: ['いっしょに作る', '仕組みを作って、毎日回るところまでいっしょに作る進め方がおすすめです。'],
+      teach: ['自分たちで回す', '研修や勉強会で、社内に「使える人」を増やす進め方がおすすめです。'],
     };
 
     const show = (n) => {
@@ -294,7 +296,7 @@
 
       steps.forEach((s) => { s.hidden = true; });
       bars.forEach((b) => b.classList.add('on'));
-      if (counter) counter.textContent = 'RESULT';
+      if (counter) counter.textContent = '結果';
       result.hidden = false;
       const h = $('[data-result-title]', result);
       h.focus({ preventScroll: true });
@@ -319,10 +321,18 @@
     if (topic) {
       const r = f.querySelector(`input[name="topic"][value="${CSS.escape(topic)}"]`);
       if (r) r.checked = true;
+      // 種類が決まっている時は、選ばれた1つだけを見せる（「ほかの種類」で全部ひらく）
+      const set = r && topic !== 'app' && r.closest('fieldset');
+      if (set) {
+        set.classList.add('is-picked');
+        const more = document.createElement('button'); more.type = 'button'; more.className = 'textlink picked-more'; more.textContent = 'ほかの種類にする';
+        more.addEventListener('click', () => { set.classList.remove('is-picked'); more.remove(); r.focus({ preventScroll: true }); });
+        set.append(more);
+      }
     }
     const msg = f.querySelector('[name="message"]');
     if (params.get('from') === 'diagnosis' && msg && !msg.value) {
-      try { const s = sessionStorage.getItem('abl-diag'); if (s) msg.value = s; } catch (e) { /* noop */ }
+      try { const s = sessionStorage.getItem('abl-diag'); if (s) { msg.value = s; const lead = $('[data-contact-lead]'); if (lead) lead.textContent = 'さきほど選んだ内容を、下の欄に入れておきました。あとは、お名前とメールだけです。通常2〜3営業日以内にお返事します。'; } } catch (e) { /* noop */ }
     }
     // アプリの案内ページから来たとき（/contact?topic=app&app=…）：アプリ向けの見た目にして、本文にひな形を入れる。
     // ?topic=app でないときは、見た目を変えない（「アプリのこと」を手でえらんだ時に、どのアプリかをたずねる1行が出るだけ）。

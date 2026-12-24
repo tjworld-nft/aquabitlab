@@ -1,28 +1,26 @@
 <!doctype html><html lang="ja"><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&display=swap">
 <style>
 html,body{margin:0}
-body{width:1200px;height:630px;overflow:hidden;background:#03121f;font-family:"Outfit","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:#e9f2f5}
+body{width:1200px;height:630px;overflow:hidden;background:#f3f9fc radial-gradient(circle at 20px 20px,#cfdfe6 0 3.4px,transparent 4px) 0 0/40px 40px;font-family:"LINE Seed JP","Hiragino Sans",sans-serif;font-weight:800;color:#0c3547}
 .c{position:relative;width:1200px;height:630px;overflow:hidden}
-.bg{position:absolute;inset:0;background-size:cover;background-position:70% 50%}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,18,31,.96) 0%,rgba(3,18,31,.82) 42%,rgba(3,18,31,.2) 78%)}
-.in{position:absolute;left:76px;top:70px;right:76px;bottom:64px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:16px;font-weight:700;font-size:28px}
-.brand img{width:54px;height:54px;border-radius:12px}
-.k{margin-top:auto;font-family:"JetBrains Mono",monospace;font-size:21px;letter-spacing:.08em;color:#3fe3e6;display:flex;align-items:center;gap:14px}
-.k::before{content:"";width:12px;height:12px;background:#3fe3e6;border-radius:2px;box-shadow:18px 0 0 rgba(63,227,230,.35);margin-right:18px}
-h1{margin:18px 0 18px;font-size:76px;line-height:1.18;font-weight:800;letter-spacing:.005em;font-feature-settings:"palt" 1}
-h1 em{font-style:normal;color:#3fe3e6}
-p{margin:0;font-size:26px;color:#b8cbd5;line-height:1.6;font-weight:600}
-.url{position:absolute;right:76px;top:84px;font-family:"JetBrains Mono",monospace;font-size:19px;color:#a9bcc7;letter-spacing:.06em}
+.pic{position:absolute;right:52px;top:92px;width:500px;height:446px;border-radius:34px;background:#fff center/cover no-repeat;box-shadow:0 0 0 12px #fff,0 26px 40px -10px rgba(24,74,96,.38)}
+.pic.is-shots{background:none;box-shadow:none;display:flex;gap:14px;align-items:flex-end;justify-content:center;border-bottom:16px solid #f0b56a;border-radius:0 0 8px 8px;height:470px}
+.pic.is-shots img{width:148px;border-radius:22px;border:6px solid #133a4c;box-shadow:0 14px 20px -8px rgba(24,74,96,.5)}.pic.is-shots img:nth-child(2){width:182px}
+.in{position:absolute;left:64px;top:52px;width:600px;bottom:56px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px;font-size:28px}.brand img{width:56px;height:56px;border-radius:14px}
+.k{margin-top:auto;align-self:flex-start;background:#d9f1f8;color:#08667f;font-size:24px;padding:8px 20px;border-radius:8px 24px 24px 8px}
+h1{margin:22px 0 20px;font-size:70px;line-height:1.24;letter-spacing:-.01em;white-space:nowrap}
+h1 em{font-style:normal;background:linear-gradient(#ffd34f,#ffd34f) 0 92%/100% 14px no-repeat}h1 i{font-style:normal;background:linear-gradient(#ff8c7c,#ff8c7c) 0 92%/100% 14px no-repeat}
+p{margin:0;font-size:25px;color:#33596a;line-height:1.6;font-family:"Hiragino Sans",sans-serif;font-weight:700}
 </style>
-<div class="c" id="card"><div class="bg" id="bg"></div><div class="in">
+<div class="c" id="card"><div class="pic" id="pic"></div><div class="in">
 <div class="brand"><img src="/images/logo-mark.webp" alt="">AquaBit LAB</div>
-<div class="k" id="k"></div><h1 id="t"></h1><p id="s"></p></div><div class="url">aquabit-lab.com</div></div>
+<div class="k" id="k"></div><h1 id="t"></h1><p id="s"></p></div></div>
 <script>
-const q=new URLSearchParams(location.search);
-document.getElementById('bg').style.backgroundImage=`url(${q.get('img')||'/images/abl/hero-poster.webp'})`;
-document.getElementById('k').textContent=q.get('k')||'';
-document.getElementById('t').innerHTML=(q.get('t')||'').replace(/\|/g,'<br>').replace(/\*(.+?)\*/g,'<em>$1</em>');
-document.getElementById('s').textContent=q.get('s')||'';
+const q=new URLSearchParams(location.search),$=(i)=>document.getElementById(i),pic=$('pic'),im=(q.get('img')||'').split(',');
+if(im.length>1){pic.classList.add('is-shots');pic.innerHTML=im.map(x=>`<img src="${x}" alt="">`).join('')}else pic.style.backgroundImage=im[0].includes('/rig/')?`url(${im[0]}),url(${im[0].replace(/-(still|flow)\./,'-art.')}),radial-gradient(circle at 14px 14px,#d5e3e9 0 2.6px,transparent 3.2px)`:`url(${im[0]})`;if(im[0].includes('/rig/')&&im.length===1){pic.style.backgroundSize='cover,cover,28px 28px';pic.style.backgroundRepeat='no-repeat,no-repeat,repeat'}if(im[0].includes('home-l'))pic.style.backgroundPosition='62% 50%,62% 50%,0 0';
+$('k').textContent=q.get('k')||'';
+$('t').innerHTML=(q.get('t')||'').replace(/\|/g,'<br>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/_(.+?)_/g,'<i>$1</i>');
+$('s').innerHTML=(q.get('s')||'').replace(/\|/g,'<br>');
 </script></html>

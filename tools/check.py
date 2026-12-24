@@ -47,7 +47,7 @@ def main():
     only = set(sys.argv[1:])
     ng = 0
     for key, p in pages(only):
-        raw = p.read_text(encoding="utf-8")
+        raw = p.read_text(encoding="utf-8").replace("<wbr>", "")   # 折り返しの印は、見ない
         body = STRIP.sub(" ", raw)
         text = re.sub(r"<[^>]+>", " ", body)
         errs = []
