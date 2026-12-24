@@ -4,28 +4,43 @@
 "path": "/contact",
 "og": "og-home.jpg",
 "nav": "contact",
-"body_class": "is-light-top",
-"crumbs": [["お問い合わせ", "/contact"]],
+"crumbs": [
+[
+"お問い合わせ",
+"/contact"
+]
+],
 "jsonld": [
-  {"@type": "ContactPage", "name": "お問い合わせ・ご相談", "url": "https://aquabit-lab.com/contact", "isPartOf": {"@id": "https://aquabit-lab.com/#site"}}
+{
+"@type": "ContactPage",
+"name": "お問い合わせ・ご相談",
+"url": "https://aquabit-lab.com/contact",
+"isPartOf": {
+"@id": "https://aquabit-lab.com/#site"
+}
+}
 ]
 } @-->
-<section class="phero phero--paper phero--short" aria-labelledby="page-title">
+<section class="phero phero--short" aria-labelledby="page-title">
   <div class="wrap">
     <ol class="crumbs"><li><a href="/">ホーム</a></li><li aria-current="page">お問い合わせ</li></ol>
-    <p class="label">CONTACT — お問い合わせ・ご相談</p>
     <h1 class="h1" id="page-title"><span class="nw">困っていることを、</span><span class="nw">1つだけ</span><span class="nw">教えてください。</span></h1>
-    <p class="lead" data-contact-lead>まとまっていなくて大丈夫です。AI導入のご相談、SNSの発信の仕組み、制作・研修のご依頼、AI学習サロン、マリン事業のことまで。通常2〜3営業日以内にお返事します。</p>
+    <p class="lead" data-contact-lead>まとまっていなくて大丈夫です。<span class="nw">通常2〜3営業日以内に</span>お返事します。<span class="nw" data-biz>急ぎなら、<a href="{{line}}" target="_blank" rel="noopener">公式LINE</a>へ（「三浦 海の学校」の名前で開きます）。</span></p>
   </div>
 </section>
-
-<section class="paper" aria-labelledby="form-title" style="padding-top:clamp(8px,2vw,24px)">
+<section class="paper paper--2" aria-labelledby="form-title" style="padding-top:clamp(8px,2vw,24px)">
   <div class="wrap">
     <div class="contact-grid">
-      <form class="form" action="/send-mail.php" method="post" data-contact novalidate>
+      <div class="plate"><form class="form" action="/send-mail.php" method="post" data-contact novalidate>
         <h2 class="sr-only" id="form-title">お問い合わせフォーム</h2>
-        <fieldset class="field" style="border:0;margin:0;padding:0">
-          <legend style="font-weight:700;font-size:.95rem;margin-bottom:10px;display:flex;gap:10px;align-items:center">ご相談の種類 <span class="req">必須</span></legend>
+        <div class="field" id="field-message">
+          <label for="f-message">ご相談内容 <span class="req">必須</span></label>
+          <textarea class="textarea" id="f-message" name="message" maxlength="5000" required aria-describedby="h-message e-message"></textarea>
+          <p class="field__hint" id="h-message" data-contact-hint><span data-app-ask hidden>どのアプリのことかを、はじめにお書きください。<br>写真やお子さまの情報など、ここに書かなくてよい情報は書かないでください。</span><span data-app-ex>例：「飲食店を2人でやっています。Instagramの更新が続かず、AIで楽にできないか相談したいです。」<br>お客さまの個人情報など、ここに書かなくてよい情報は書かないでください。</span></p>
+          <p class="field__err" id="e-message" data-err-for="message" hidden></p>
+        </div>
+        <fieldset class="field field--set">
+          <legend class="field__legend">ご相談の種類 <span class="req">必須</span></legend>
           <div class="topics opts">
             <label class="opt"><input type="radio" name="topic" value="ai" checked><span>AI導入の相談</span></label>
             <label class="opt"><input type="radio" name="topic" value="lab"><span>SNSの発信・自動投稿のこと</span></label>
@@ -55,12 +70,6 @@
           <label for="f-phone">電話番号 <span class="opt-tag">任意</span></label>
           <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
         </div>
-        <div class="field">
-          <label for="f-message">ご相談内容 <span class="req">必須</span></label>
-          <textarea class="textarea" id="f-message" name="message" maxlength="5000" required aria-describedby="h-message e-message"></textarea>
-          <p class="field__hint" id="h-message" data-contact-hint><span data-app-ask hidden>どのアプリのことかを、はじめにお書きください。<br>写真やお子さまの情報など、ここに書かなくてよい情報は書かないでください。</span><span data-app-ex>例：「飲食店を2人でやっています。Instagramの更新が続かず、AIで楽にできないか相談したいです。」<br>お客さまの個人情報など、ここに書かなくてよい情報は書かないでください。</span></p>
-          <p class="field__err" id="e-message" data-err-for="message" hidden></p>
-        </div>
         <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" name="abl_hp" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="form_token" value="">
         <div class="field">
@@ -71,40 +80,14 @@
         <div><button class="btn btn--lg" type="submit">送信する {{arr}}</button></div>
         <p class="field__hint">迷惑メール対策のため、フォームの送信にはJavaScriptとCookieを使用します。送信できない場合は、<a href="mailto:{{mail}}">{{mail}}</a>へご連絡ください。</p>
         <noscript><p class="form__status is-err">JavaScriptが無効になっています。<a href="mailto:{{mail}}">{{mail}}</a>へ直接メールでお問い合わせください。</p></noscript>
-      </form>
-
-      <aside class="ledger ledger--side" aria-label="フォーム以外の連絡方法">
-        <div class="ledger__row" data-biz>
-          <span class="ledger__k">LINE<b>LINEで気軽に</b></span>
-          <div class="ledger__main">
-            <p>ちょっとした質問なら、公式LINEがいちばん早くお返事できます。</p>
-            <p class="note">※「三浦 海の学校」と共通のアカウントです。友だち追加すると、ダイビングのお知らせも届きます。</p>
-            <div class="qr">
-              <img src="/images/abl/line-qr.webp" alt="公式LINEの友だち追加QRコード" width="124" height="124" loading="lazy">
-              <a class="btn btn--line btn--sm" href="{{line}}" target="_blank" rel="noopener">友だち追加</a>
-            </div>
-          </div>
-        </div>
-        <div class="ledger__row">
-          <span class="ledger__k">MAIL<b>メールでも</b></span>
-          <div class="ledger__main">
-            <p><a href="mailto:{{mail}}" style="font-weight:700;color:var(--aqua-ink)">{{mail}}</a></p>
-            <p class="note">通常2〜3営業日以内にお返事します。数日たっても返事がない場合は、迷惑メールフォルダもご確認ください。</p>
-          </div>
-        </div>
-        <div class="ledger__row ledger__row--check" data-biz>
-          <span class="ledger__k">TIPS<b>書いておくと早いこと</b></span>
-          <div class="ledger__main">
-            <ul class="checks" style="margin-top:4px;font-size:.92rem">
-              <li>お仕事の内容と、何人で回しているか</li>
-              <li>いちばん困っていること</li>
-              <li>いま使っているツール（あれば）</li>
-              <li>いつ頃までに・ご予算の目安（あれば）</li>
-            </ul>
-            <p class="note" style="margin-top:12px">迷ったら、<a href="/ai-service#diagnosis" style="color:var(--aqua-ink);font-weight:700">3分診断</a>の結果をそのまま送ってください。</p>
-          </div>
-        </div>
-      </aside>
+      </form></div>
+      <div class="tankbox" data-rig-scope>{{rig:tank:書いた分だけ水がたまる水そう}}<p class="rigcap" data-tank-cap aria-live="off">書いた分だけ、水がたまります。</p></div>
+      <script>if(matchMedia('(max-width:960px)').matches)document.getElementById('field-message').after(document.querySelector('.tankbox'))</script>
     </div>
+    <aside class="aside aside--row" aria-label="フォーム以外の連絡方法">
+        <div class="plate" data-biz><h2 class="h3">LINEで気軽に</h2><p>ちょっとした質問なら、こちらがいちばん早いです。</p><div class="qr"><img src="/images/abl/line-qr.webp" alt="公式LINEの友だち追加QRコード" width="124" height="124" loading="lazy"><a class="btn btn--line btn--sm" href="{{line}}" target="_blank" rel="noopener">{{icon:line}} 友だち追加</a></div><p class="note">「三浦 海の学校」と共通のアカウントです。ダイビングのお知らせも届きます。</p></div>
+        <div class="plate"><h2 class="h3">メールでも</h2><p><a class="maillink" href="mailto:{{mail}}">{{mail}}</a></p><p class="note">数日たっても返事がない時は、迷惑メールフォルダもご確認ください。</p></div>
+        <div class="plate" data-biz><h2 class="h3">書いておくと、早いこと</h2><ul class="checks"><li>お仕事の内容と、何人で回しているか</li><li>いちばん困っていること</li><li>いつ頃までに・ご予算の目安（あれば）</li></ul><p class="note">迷ったら、<a href="/ai-service#diagnosis">3分診断</a>の結果をそのまま送ってください。</p></div>
+    </aside>
   </div>
 </section>

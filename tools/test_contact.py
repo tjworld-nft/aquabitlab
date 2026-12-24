@@ -522,7 +522,8 @@ class FormTopicsTests(unittest.TestCase):
 
     @staticmethod
     def form_topics(path):
-        html = (ROOT / path).read_text(encoding="utf-8")
+        # <wbr> は、言葉の切れ目で折るための印（tools/phrase.py が書き出しに入れる）。画面には出ないので外して比べる
+        html = (ROOT / path).read_text(encoding="utf-8").replace("<wbr>", "")
         return dict(re.findall(r'<input type="radio" name="topic" value="([^"]*)"[^>]*>\s*<span>([^<]*)</span>', html))
 
     def test_form_topics_match_server_topics(self):

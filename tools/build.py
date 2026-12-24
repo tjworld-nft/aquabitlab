@@ -16,17 +16,21 @@ src/pages/*.html（先頭に JSON の前書き）に、共通の head・ヘッ�
     {{bits}}             装飾用のビットの絵（SVG）
     {{V}}                CSS/JS のキャッシュ番号
     {{ai_links:目的}}      「AIに相談する」のリンク群
+    {{rig:名前:説明}}       水の装置（rigs/名前.json・images/rig/名前-*.webp・js/rig.js）
+    {{toy:名前}}           3Dの小物の絵（images/rig/toy-名前.webp）
+・太い書体（LINE Seed JP）は、見出しに使っている文字だけを集めて読み込む（FONT_TAGS / FONT_CLASS）
 """
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://aquabit-lab.com"
-V = "2026111401"          # css/js を変えたら上げる（.htaccess で1か月キャッシュしている）
+V = "2026122412"          # css/js を変えたら上げる（.htaccess で1か月キャッシュしている）
 LINE_URL = "https://lin.ee/obePsOF"
 MAIL = "info@aquabit-lab.com"
 
@@ -36,7 +40,7 @@ NAV = [
     ("lab", "/lab", "ラボの中", "INSIDE THE LAB"),
     ("salon", "/ai-salon/", "AI学習サロン", "SALON"),
     ("marine", "/marine", "マリン事業", "MARINE"),
-    ("about", "/about", "ABLとは", "ABOUT"),
+    ("about", "/about", "運営者のこと", "ABOUT"),
 ]
 
 # ---------------------------------------------------------------- アイコン
@@ -123,8 +127,84 @@ def ai_links(key="site"):
     ]
     return "".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>' for t, u in links)
 
+# ---------------------------------------------------------------- 水の装置・小物
+def pc(v, t):
+    return f"{v / t * 100:.3f}%"
+
+def rig_cfg(name):
+    return json.loads((ROOT / "rigs" / f"{name}.json").read_text(encoding="utf-8"))
+
+def rig_fronts(c, name, lazy=True):
+    """水の手前に重ねる物（受け口・蛇口）"""
+    big = c["w"] > 800
+    kk = 1 if big else 0.72
+    out = []
+    def one(f, x, y, w, r):
+        out.append(f'<img class="rig__front" src="/images/rig/{f}.webp?v={V}" alt="" width="{round(w * 2)}" height="{round(w * 2 * r)}"'
+                   f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""} style="left:{pc(x, c["w"])};top:{pc(y, c["h"])};width:{pc(w, c["w"])}">')
+    from PIL import Image
+    def ratio(f):
+        im = Image.open(ROOT / "images" / "rig" / f"{f}.webp")
+        return im.height / im.width
+    for cx, y, w in c["parts"].get("funnel") or []:
+        f = f"{name}-funnel"
+        one(f, cx - w - 26 * kk, y - 16 * kk, (w + 26 * kk) * 2, ratio(f))
+    for cx, y in c["parts"].get("tap") or []:
+        f = "home-l-tap" if big else "home-p-tap"
+        one(f, cx - 48 * kk, y - 60 * kk, 96 * kk, ratio(f))
+    return "".join(out)
+
+def rig(name, alt="", cls="rigbox", extra=""):
+    c = rig_cfg(name)
+    st = f"/images/rig/{name}-still.webp?v={V}"
+    flow = f' data-flow="/images/rig/{name}-flow.webp?v={V}"' if c["gates"] else ""
+    label = f' role="img" aria-label="{alt}"' if alt else ' aria-hidden="true"'
+    return (f'<div class="rig {cls}" data-rig="{name}" style="--rw:{c["w"]};--rh:{c["h"]}"{extra}><div class="rig__pic"{label}>'
+            f'<img class="rig__art" src="/images/rig/{name}-art.webp?v={V}" alt="" width="{c["w"] * 2}" height="{c["h"] * 2}" fetchpriority="high">'
+            f'<img class="rig__still" src="{st}"{flow} alt="" width="{c["w"] * 2}" height="{c["h"] * 2}"></div>{rig_fronts(c, name, False)}</div>')
+
+def rig_home():
+    a, b = rig_cfg("home-l"), rig_cfg("home-p")
+    def pic(cls, kind, flow=False):
+        f = lambda n, k: f"/images/rig/{n}-{k}.webp?v={V}"
+        dl = f' data-flow="{f("home-l", "flow")}"' if flow else ""
+        dp = f' data-flow="{f("home-p", "flow")}"' if flow else ""
+        pr = ' fetchpriority="high"' if kind == "art" else ""
+        return (f'<picture><source media="(min-width: 1024px)" srcset="{f("home-l", kind)}"{dl} width="{a["w"] * 2}" height="{a["h"] * 2}">'
+                f'<img class="{cls}" src="{f("home-p", kind)}"{dp} alt="" width="{b["w"] * 2}" height="{b["h"] * 2}"{pr}></picture>')
+    return (pic("rig__art", "art") + pic("rig__still", "still", True)
+            + f'<div class="rig__set rig__set--l">{rig_fronts(a, "home-l")}</div><div class="rig__set rig__set--p">{rig_fronts(b, "home-p")}</div>')
+
+def toy(name, cls="toy"):
+    return f'<img class="{cls}" src="/images/rig/toy-{name}.webp?v={V}" alt="" width="384" height="384" loading="lazy" decoding="async">'
+
+# ---------------------------------------------------------------- 太い書体：使う文字だけ
+FONT_TAGS = {"h1", "h2"}
+FONT_CLASS = {"fd", "display", "h1", "h2", "ledger__k", "step__no", "plan-card__price", "price", "stat", "footer__h", "diag__q", "diag__bar", "sorter__say"}
+VOID = {"img", "br", "input", "source", "meta", "link", "hr", "path", "circle", "rect", "ellipse", "wbr"}
+
+class _Chars(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.depth = 0; self.stack = []; self.chars = set()
+    def handle_starttag(self, tag, attrs):
+        if tag in VOID: return
+        cls = set((dict(attrs).get("class") or "").split())
+        hit = tag in FONT_TAGS or bool(cls & FONT_CLASS)
+        self.stack.append(hit); self.depth += hit
+    def handle_endtag(self, tag):
+        if tag in VOID or not self.stack: return
+        self.depth -= self.stack.pop()
+    def handle_data(self, d):
+        if self.depth: self.chars |= set(d)
+
+def font_url(body, more=""):
+    p = _Chars(); p.feed(re.sub(r"<svg.*?</svg>", "", body, flags=re.S))
+    base = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+,./:%¥°"
+    text = "".join(sorted(ch for ch in (p.chars | set(base) | set(more)) if ch.isprintable() and not ch.isspace()))
+    return f"https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&text={quote(text, safe='')}&display=swap"
+
 # ---------------------------------------------------------------- 共通部品
-def head(meta):
+def head(meta, body=""):
     title = meta["title"]
     desc = meta["description"]
     path = meta["path"]
@@ -142,7 +222,8 @@ def head(meta):
     if ld:
         graph = {"@context": "https://schema.org", "@graph": ld}
         ld_html = '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>"
-    extra = meta.get("head", "")
+    extra = meta.get("head", "").replace("{V}", V)
+    fonts = font_url(body + footer(), meta.get("font", "")).replace("&", "&amp;")
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -152,7 +233,7 @@ def head(meta):
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#03121f">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="{meta.get('og_type', 'website')}">
 <meta property="og:site_name" content="AquaBit LAB">
 <meta property="og:locale" content="ja_JP">
@@ -164,12 +245,13 @@ def head(meta):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;700;800&display=optional" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/css/abl.css?v={V}">
+<link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/site.css?v={V}">
+<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*.php"}}}}]}},"eagerness":"moderate"}}]}}</script>
 <script>document.documentElement.classList.add('js')</script>
 {extra}{ld_html}
 </head>
@@ -185,9 +267,9 @@ def header(active):
     return f"""<a class="skip" href="#main">本文へ移動</a>
 <header class="site-header" data-header>
   <div class="wrap">
-    <a class="brand" href="/" aria-label="AquaBit LAB ホーム">
+    <a class="brand" href="/">
       <img src="/images/logo-mark.webp" alt="" width="38" height="38">
-      <span><b>AquaBit LAB</b><small>SEA × AI</small></span>
+      <span><b>AquaBit LAB</b><small>海 × AI</small></span><span class="sr-only">ホーム</span>
     </a>
     <nav class="gnav" aria-label="メインメニュー">
       {''.join(links)}
@@ -201,8 +283,9 @@ def header(active):
   {''.join(mlinks)}
   <a class="mnav__link" href="/contact">お問い合わせ<small>CONTACT</small></a>
   <div class="btn-row">
-    <a class="btn btn--aqua btn--lg" href="/contact?topic=ai">AI導入の相談をする {ARR}</a>
+    <a class="btn btn--lg" href="/contact?topic=ai">AI導入の相談をする {ARR}</a>
     <a class="btn btn--line btn--lg" href="{LINE_URL}" target="_blank" rel="noopener">LINEで聞く</a>
+    <p class="line-note">「三浦 海の学校」の名前で開きます。</p>
   </div>
 </div>
 """
@@ -212,7 +295,7 @@ def footer():
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="/"><img src="/images/logo-mark.webp" alt="" width="38" height="38" loading="lazy"><span><b>AquaBit LAB</b><small>SEA × AI</small></span></a>
+        <a class="brand" href="/"><img src="/images/logo-mark.webp" alt="" width="38" height="38" loading="lazy"><span><b>AquaBit LAB</b><small>海 × AI</small></span></a>
         <p class="footer__tag">海とAI、二つの未来へ。<span>神奈川・三浦のラボ</span></p>
       </div>
       <nav class="footer__cols" aria-label="サイトの案内">
@@ -227,26 +310,26 @@ def footer():
           </ul>
         </div>
         <div class="footer__col">
-          <h2 class="footer__h">SEA</h2>
+          <h2 class="footer__h">海</h2>
           <ul>
             <li><a href="/marine">マリン事業</a></li>
             <li><a href="https://miura-diving.com/" target="_blank" rel="noopener">三浦 海の学校 <small>↗</small></a></li>
-            <li><a href="https://miura-diving.com/manga/" target="_blank" rel="noopener">まんがで読むダイビング <small>↗</small></a></li>
+            <li><a href="https://miura-diving.com/manga/" target="_blank" rel="noopener">解説まんが <small>↗</small></a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <h2 class="footer__h">LAB</h2>
+          <h2 class="footer__h">ラボ</h2>
           <ul>
-            <li><a href="/about">ABLとは・代表</a></li>
+            <li><a href="/about">運営者のこと</a></li>
             <li><a href="/contact">お問い合わせ</a></li>
             <li><a href="{LINE_URL}" target="_blank" rel="noopener">公式LINE <small>↗</small></a></li>
-            <li><a href="https://www.tj-web3.com/" target="_blank" rel="noopener">TJ（代表の個人サイト） <small>↗</small></a></li>
+            <li><a href="https://www.tj-web3.com/" target="_blank" rel="noopener">代表の個人サイト <small>↗</small></a></li>
           </ul>
         </div>
       </nav>
     </div>
     <div class="ai-ask">
-      <p class="ai-ask__h">このラボのこと、あなたのAIに聞いてみる <small>— llms.txt を読んで、あなたの仕事に合うかを一緒に考えます</small></p>
+      <p class="ai-ask__h">このラボが合うかどうか、あなたのAIに聞いてみる<small>押すと、質問の文が入った画面がひらきます。</small></p>
       <div class="ai-ask__links">{ai_links('site')}</div>
     </div>
     <div class="footer__bottom">
@@ -256,10 +339,21 @@ def footer():
   </div>
 </footer>
 <script src="/js/abl.js?v={V}" defer></script>
+<script src="/js/rig.js?v={V}" defer></script>
 """
 
 # ---------------------------------------------------------------- 組み立て
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from phrase import phrase  # noqa: E402
+LONG = {"tokushoho", "privacy-policy", "hotoke-privacy", "ryumyaku-privacy", "ryumyaku-data", "umi-himekuri-privacy", "gyoji-album-privacy"}   # 長い規約は、ふつうの折り返しのまま
+
 FM = re.compile(r"^<!--@\s*(\{.*?\})\s*@-->\s*", re.S)
+
+LINE_NOTE = '<p class="line-note"><span class="nw">「三浦 海の学校」の名前で開きます。</span><span class="nw">「AIの相談」と送ってください。</span></p>'
+
+def line_note(html: str) -> str:
+    """相談の帯の「LINEで聞く」の下に、どの名前で開くかを1行出す（公式LINEは三浦 海の学校と共通）"""
+    return re.sub(r'(<div class="cta__actions">(?:(?!</div>).)*btn--line(?:(?!</div>).)*</div>)', lambda m: m.group(1) + LINE_NOTE, html, flags=re.S)
 
 def render(src: Path):
     raw = src.read_text(encoding="utf-8")
@@ -275,18 +369,24 @@ def render(src: Path):
     body = re.sub(r"\{\{icon:([a-z\-]+(?::[a-z_\- ]+)?)\}\}", sub_icon, body)
     body = (body.replace("{{arr}}", ARR).replace("{{ext}}", EXT).replace("{{bits}}", bits_svg())
                 .replace("{{V}}", V).replace("{{line}}", LINE_URL).replace("{{mail}}", MAIL))
+    body = re.sub(r"\{\{toy:([a-z]+)(?::([a-z_ ]+))?\}\}", lambda mm: toy(mm.group(1), mm.group(2) or "toy"), body)
+    body = body.replace("{{rig-home}}", rig_home())
+    body = re.sub(r"\{\{rig:([a-z\-]+)(?::([^}]*))?\}\}", lambda mm: rig(mm.group(1), mm.group(2) or ""), body)
     body = re.sub(r"\{\{ai_links:([a-z]+)\}\}", lambda mm: ai_links(mm.group(1)), body)
     left = re.findall(r"\{\{[^}]+\}\}", body)
     if left:
         raise SystemExit(f"{src.name}: 置き換えられていない印があります {left[:5]}")
 
+    if src.stem != "marine":
+        body = line_note(body)
+
     cls = meta.get("body_class", "")
-    html = (head(meta)
+    html = (head(meta, body)
             + f'<body class="{cls}">\n'
             + header(meta.get("nav", ""))
-            + f'<main id="main">\n{body.strip()}\n</main>\n'
+            + (f'<main id="main">\n{body.strip()}\n</main>\n' if src.stem in LONG else f'<main id="main" class="ph">\n{phrase(body.strip())}\n</main>\n')
             + (footer() if not meta.get("no_footer") else "")
-            + meta.get("scripts", "")
+            + meta.get("scripts", "").replace("{V}", V)
             + "</body>\n</html>\n")
     out = ROOT / meta.get("out", src.stem + ".html")
     out.parent.mkdir(parents=True, exist_ok=True)
