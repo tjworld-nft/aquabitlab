@@ -54,7 +54,14 @@ class Water {
     this.cups = (cfg.cups || []).map(c => Object.assign({ c: 0, full: false, empty: false }, c));
     this.sinks = cfg.sinks || [];
     this.t = 0;
-    for (const f of cfg.fill || []) this.fill(f);
+    if (cfg.seed) this.plant(cfg.seed); else for (const f of cfg.fill || []) this.fill(f);
+  }
+  // 落ち着くまでの計算は、先に済ませてある（_dev/rig-seed.mjs が rigs/*.json の seed に書く）。すぐ動きだせる
+  plant(S) {
+    const B = atob(S.p), b = new Uint8Array(B.length); for (let i = 0; i < B.length; i++) b[i] = B.charCodeAt(i);
+    const n = this.n = Math.min(S.n, this.max), q = new Int16Array(b.buffer, 0, S.n * 2), v = new Int8Array(b.buffer, S.n * 4);
+    for (let i = 0; i < n; i++) { this.x[i] = this.ox[i] = q[i * 2] / 16; this.y[i] = this.oy[i] = q[i * 2 + 1] / 16; this.vx[i] = v[i * 2] / 12; this.vy[i] = v[i * 2 + 1] / 12; this.f[i] = 0; }
+    ['wheels', 'floats', 'cups'].forEach((k) => (S[k] || []).forEach((o, i) => Object.assign(this[k][i], o)));
   }
   buildSdf(walls) {
     // 壁までの距離の地図（2pxきざみ）。壁＝太さのある線
@@ -491,7 +498,7 @@ if (typeof self !== 'undefined' && self.addEventListener && typeof importScripts
     if (m.type === 'init') {
       sim = new Water(m.cfg); painter = new Painter(m.canvas, m.cfg); painter.resize(m.w, m.h);
       for (const k in m.tex || {}) if (m.tex[k]) { painter.tex[k] = painter.texture(m.tex[k]); if (m.tex[k].close) m.tex[k].close(); }
-      for (let i = 0; i < (m.cfg.settle == null ? 260 : m.cfg.settle); i++) sim.step();
+      for (let i = 0, k = m.cfg.seed ? 24 : m.cfg.settle == null ? 260 : m.cfg.settle; i < k; i++) sim.step();
       painter.draw(sim, 0); self.postMessage({ type: 'ready' });
     } else if (m.type === 'tex') { for (const k in m.tex) { painter.tex[k] = painter.texture(m.tex[k]); m.tex[k].close && m.tex[k].close(); } if (!on) painter.draw(sim, time); }
     else if (m.type === 'run') { if (m.on) start(); else on = false; }
